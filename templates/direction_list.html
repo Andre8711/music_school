@@ -1,0 +1,25 @@
+<form method="get">
+    <select name="direction">
+        <option value="">Все направления</option>
+        {% for direction in directions %}
+            <option value="{{ direction.id }}" {% if direction.id|stringformat:"s" == selected_direction_id %}selected{% endif %}>
+                {{ direction.name }}
+            </option>
+        {% endfor %}
+    </select>
+    <select name="year">
+        <option value="">Все годы</option>
+        {% for y in "12345" %}
+            <option value="{{ y }}" {% if y == selected_year %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Применить фильтр</button>
+</form>
+
+<ul>
+    {% for group in groups %}
+        <li>{{ group.name }} ({{ group.year_of_study }} год, {{ group.direction.name }})</li>
+    {% empty %}
+        <li>Нет групп по выбранным фильтрам.</li>
+    {% endfor %}
+</ul>
